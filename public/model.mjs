@@ -1,0 +1,77 @@
+// A calendar date belongs to the device's local day when the session starts.
+export function localDay(date = new Date()) {
+  const year = date.getFullYear();
+  const month = String(date.getMonth() + 1).padStart(2, '0');
+  const day = String(date.getDate()).padStart(2, '0');
+  return [year, month, day].join('-');
+}
+
+export const uid = () => crypto.randomUUID();
+export function makeStretch(name = 'New stretch', seconds = 30, paired = false, pose = 'custom') {
+  return { id: uid(), name, seconds, paired, pose };
+}
+export function makeLift(name = 'New exercise', sets = 2, reps = 10) {
+  return { id: uid(), name, sets, reps };
+}
+
+// Editable starter content. It is inserted only on the owner's first visit.
+export function fresh() {
+  return {
+    stretch: [
+      makeStretch('Butterfly stretch', 30, false, 'butterfly'),
+      makeStretch('Seated hamstring stretch', 30, true, 'reach'),
+      makeStretch('Standing calf stretch', 30, true, 'calf')
+    ],
+    workout: [makeLift('Heel raises'), makeLift('Tibialis raises')],
+    sessions: []
+  };
+}
+
+export function startSession(state, kind, id, at, day) {
+  if (state.sessions.some(session => session.kind === kind && !session.finished)) return;
+  if (!state[kind].length) throw Error('Add an exercise first.');
+
+  // Snapshot the routine. Later edits must never rewrite a past or active session.
+  const items = structuredClone(state[kind]);
+  const session = { id, kind, day, started: at, finished: null };
+  if (kind === 'workout') {
+    session.items = items.map(item => ({
+      ...item,
+      log: Array.from({ length: item.sets }, () => ({ reps: item.reps, done: false }))
+    }));
+  } else {
+    session.steps = items.flatMap(item => {
+      const sides = item.paired ? ['Left', 'Right'] : [''];
+      return sides.map(side => ({ ...item, side, result: null }));
+    });
+    session.index = 0;
+    session.remaining = null;
+    session.deadline = at + session.steps[0].seconds * 1000;
+  }
+  state.sessions.push(session);
+}
+
+// Advance using the scheduled boundary so sleep or a late tick cannot add drift.
+export function advance(session, at, result = 'done') {
+  if (session.finished) return;
+  session.steps[session.index].result = result;
+  session.index++;
+  session.remaining = null;
+  if (session.index === session.steps.length) {
+    session.finished = at;
+    session.deadline = null;
+  } else {
+    session.deadline = at + session.steps[session.index].seconds * 1000;
+  }
+}
+
+export function catchUp(session, at) {
+  while (!session.finished && session.deadline !== null && session.deadline <= at) {
+    advance(session, session.deadline);
+  }
+}
+
+export function countDone(session) {
+  if (session.kind === 'stretch') return session.steps.filter(step => step.result === 'done').length;
+  return session.items.reduce((total, item) => total + item.log.filter(set => set.done).length, 0);
+}

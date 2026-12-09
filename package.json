@@ -1,0 +1,17 @@
+{
+  "name": "effortless-gait",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "node server/dev.js",
+    "test": "node --test",
+    "deploy": "wrangler deploy",
+    "setup:cloudflare": "node scripts/setup.js"
+  },
+  "devDependencies": {
+    "wrangler": "^4.0.0"
+  },
+  "engines": {
+    "node": ">=22.13"
+  }
+}
