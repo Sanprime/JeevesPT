@@ -3,7 +3,7 @@ import { initialize, refresh, request, save, state, version } from './store.js';
 import { todayView, calendarView, playerView, workoutView, editorView, loginView } from './views.js';
 import { draw } from './art.js';
 
-const main = document.querySelector('main');
+const main = document.querySelector('#main');
 const status = document.querySelector('#status');
 let ready = false;
 let saving = false;

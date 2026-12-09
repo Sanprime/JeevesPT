@@ -1,0 +1,72 @@
+/* The home page owns its layout. The tracker keeps its existing styles. */
+#hub {
+  --plum: #352039;
+  max-width: 650px;
+  min-height: 92svh;
+  margin: 0 auto;
+  padding: clamp(44px, 8vh, 96px) 24px 40px;
+  color: var(--plum);
+  text-align: center;
+}
+
+.portrait {
+  width: clamp(155px, 31vh, 270px);
+  aspect-ratio: 1;
+  margin: 0 auto;
+  display: grid;
+  place-items: end center;
+  overflow: hidden;
+  border-radius: 50% 50% 28% 28%;
+  background: #eae3f4;
+}
+
+.portrait img {
+  width: 96%;
+  height: 96%;
+  object-fit: contain;
+  object-position: center bottom;
+}
+
+#hub h1 {
+  margin: 16px 0 clamp(32px, 6vh, 58px);
+  font: 600 clamp(58px, 10vw, 96px)/1 "Baskervville", Georgia, serif;
+  letter-spacing: -.065em;
+}
+
+#hub h1 span { color: #725291; }
+
+.program {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: clamp(16px, 3vw, 26px);
+  border: 1px solid #d5c7df;
+  border-radius: 20px;
+  background: #eee8f5;
+  text-align: left;
+  text-decoration: none;
+  color: inherit;
+}
+.program:hover { background: #e8e0f1; }
+.program-icon {
+  display: grid;
+  place-items: center;
+  flex: 0 0 50px;
+  height: 50px;
+  border-radius: 15px;
+  background: #fffafc;
+}
+.program-copy { flex: 1; }
+.program-copy strong { display: block; font-size: clamp(20px, 4vw, 28px); letter-spacing: -.04em; }
+.program-copy small { display: block; }
+.chevron { font-size: 30px; line-height: 1; color: #795b89; }
+
+.brand-path { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.brand-path > span { color: #aaa1ac; }
+.home-link { color: #5e476d; font-weight: 650; text-decoration: none; }
+.home-link:hover { text-decoration: underline; }
+@media (max-width: 420px) {
+  .brand-path { gap: 5px; }
+  .brand-path .mark { display: none; }
+  .program { gap: 12px; }
+}

@@ -23,7 +23,7 @@ const DB = {
 };
 
 const root = resolve('public');
-const types = { '.html': 'text/html', '.css': 'text/css', '.js': 'text/javascript', '.mjs': 'text/javascript', '.png': 'image/png', '.webmanifest': 'application/manifest+json' };
+const types = { '.html': 'text/html', '.css': 'text/css', '.js': 'text/javascript', '.mjs': 'text/javascript', '.png': 'image/png', '.webp': 'image/webp', '.webmanifest': 'application/manifest+json' };
 const port = Number(process.env.PORT || 4173);
 const devKey = 'local-development-only-do-not-deploy';
 createServer(async (req, res) => {
