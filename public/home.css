@@ -72,3 +72,4 @@
   .brand-path .mark { display: none; }
   .program { gap: 12px; }
 }
+.program + .program { margin-top: 12px; }

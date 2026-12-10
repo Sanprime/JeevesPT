@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Posture check · JeevesPT</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="posture.css">
+</head>
+<body>
+  <main class="scan">
+    <a href="/#home">‹ JeevesPT</a>
+    <h1>Posture check</h1>
+    <p>Compare the height of two hip markers in a front-facing photo. The image stays on this device and clears when you leave.</p>
+    <ol>
+      <li>Ask your PT to show you the two matching bony points on the front of your pelvis. Place a bright green round sticker over each point on snug clothing.</li>
+      <li>Set the camera level at hip height, straight in front of you. Stand comfortably with weight even on both feet. Frame both hips and keep other bright green objects out of view.</li>
+      <li>Have someone take the picture, or use your phone’s timer and choose the saved photo.</li>
+    </ol>
+    <div class="actions">
+      <label>Take photo<input type="file" accept="image/*" capture="environment" id="camera"></label>
+      <label>Choose photo<input type="file" accept="image/*" id="photo"></label>
+    </div>
+    <p id="message" role="status"></p>
+    <canvas hidden aria-label="Photo with detected markers circled"></canvas>
+    <button id="clear" hidden>Clear photo</button>
+    <p class="note">This checks side-to-side marker height. Camera roll, stance and sticker placement all affect the reading. A front photo can’t assess forward or backward pelvic tilt or explain hip pain.</p>
+  </main>
+  <script type="module" src="posture.js"></script>
+</body>
+</html>
