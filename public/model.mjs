@@ -14,6 +14,18 @@ export function makeLift(name = 'New exercise', sets = 2, reps = 10) {
   return { id: uid(), name, sets, reps };
 }
 
+// The editor previews this preset before the owner saves it to the shared routine.
+export function gaitMobility() {
+  return [
+    makeStretch('Seated ankle eversion · slowly turn foot out and return', 20, true),
+    makeStretch('Wall calf stretch · back knee straight', 30, true, 'calf'),
+    makeStretch('Wall calf stretch · back knee bent', 30, true),
+    makeStretch('Wall-supported hamstring stretch · heel on low step', 20, true),
+    makeStretch('Half-kneeling hip flexor stretch · rear foot low', 20, true),
+    makeStretch('Pelvic tilts · gently rock and release', 30)
+  ];
+}
+
 // Editable starter content. It is inserted only on the owner's first visit.
 export function fresh() {
   return {
