@@ -26,6 +26,25 @@ export function gaitMobility() {
   ];
 }
 
+// Add previously discussed options to the draft without replacing custom targets.
+export function addGaitExercises(items) {
+  const targets = [
+    ['Heel raises', 2, 10],
+    ['Tibialis raises', 2, 10],
+    ['Quad isometrics', 2, 10],
+    ['Terminal knee extensions', 2, 12],
+    ['Supported sit-to-stands', 2, 10],
+    ['Banded dorsiflexion', 2, 10],
+    ['Glute bridges', 2, 10],
+    ['Big-toe lifts', 2, 8],
+    ['Supported single-leg balance (30 seconds per side)', 2, 1]
+  ];
+  const names = new Set(items.map(item => item.name.trim().toLowerCase()));
+  for (const [name, sets, reps] of targets) {
+    if (!names.has(name.toLowerCase())) items.push(makeLift(name, sets, reps));
+  }
+}
+
 // Editable starter content. It is inserted only on the owner's first visit.
 export function fresh() {
   return {

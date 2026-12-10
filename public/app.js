@@ -1,4 +1,4 @@
-import { localDay, gaitMobility, makeStretch, makeLift, uid, advance, catchUp, startSession } from './model.mjs';
+import { localDay, addGaitExercises, gaitMobility, makeStretch, makeLift, uid, advance, catchUp, startSession } from './model.mjs';
 import { initialize, refresh, request, save, state, version } from './store.js';
 import { todayView, calendarView, playerView, workoutView, editorView, loginView } from './views.js';
 import { draw } from './art.js';
@@ -243,6 +243,12 @@ main.addEventListener('click', async e => {
   if (saving) return;
   if (action === 'back') { location.hash = 'today'; return; }
   if (action === 'edit') { location.hash = 'edit-' + kind; return; }
+  if (action === 'add-gait-strength' && draft?.kind === 'workout') {
+    addGaitExercises(draft.items);
+    render();
+    notice('Choose your exercises and adjust targets before saving.');
+    return;
+  }
   if (action === 'load-mobility' && draft?.kind === 'stretch') {
     draft.items = gaitMobility();
     render();
