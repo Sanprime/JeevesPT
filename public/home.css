@@ -9,12 +9,6 @@
   text-align: center;
 }
 
-.hub-logo {
-  display: block;
-  margin: 0 auto 20px;
-  border-radius: 14px;
-}
-
 .portrait {
   width: clamp(155px, 31vh, 270px);
   aspect-ratio: 1;

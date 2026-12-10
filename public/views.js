@@ -140,7 +140,9 @@ export function editorView(kind, items) {
       <button type="button" data-action="remove" class="textbtn">Remove</button>
     </div>
   </div>`).join('');
-  return `${back}<h1>Edit ${kind}</h1><form class="editor" id="editor">${fields}
+  return `${back}<h1>Edit ${kind}</h1><form class="editor" id="editor">
+    ${kind === 'stretch' ? '<button type="button" data-action="load-mobility">Load gait mobility routine</button>' : ''}
+    ${fields}
     <div class="actions"><button type="button" data-action="add">Add exercise</button>
     <button class="primary" type="submit">Save routine</button></div></form>`;
 }
