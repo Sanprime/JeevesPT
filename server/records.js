@@ -11,6 +11,7 @@ function exercise(item, kind) {
 }
 
 export function validRecord(id, body) {
+  if (id === 'plan:daily-mobility-mwf') return body === true;
   if (id === 'routine:stretch' || id === 'routine:workout') {
     return Array.isArray(body) && body.every(item => exercise(item, id.slice(8)));
   }

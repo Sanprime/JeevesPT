@@ -1,4 +1,4 @@
-import { fresh } from './model.mjs';
+import { fresh, gaitMobility, addGaitExercises } from './model.mjs';
 
 // The browser holds a read cache. D1 owns the records and assigns each revision.
 let records = new Map();
@@ -46,18 +46,37 @@ export async function save(id, body, revision = version(id)) {
   records.set(id, row);
 }
 
-// Seed only missing routines. Two devices arriving together may race on the
-// first insert. The winner's defaults are authoritative for both.
+// Apply the weekly plan once per account. The shared marker lets later edits
+// (including deletions) survive reloads and sign-ins on other devices.
+const planId = 'plan:daily-mobility-mwf';
+
 export async function initialize() {
-  await refresh();
   const starter = fresh();
-  for (const kind of ['stretch', 'workout']) {
-    if (version('routine:' + kind)) continue;
+  for (let attempt = 0; attempt < 3; attempt++) {
+    await refresh();
+    if (version(planId)) return;
     try {
-      await save('routine:' + kind, starter[kind], 0);
+      for (const kind of ['stretch', 'workout']) {
+        const id = 'routine:' + kind;
+        const current = records.get(id);
+        let items = structuredClone(current?.body || []);
+        if (kind === 'workout') {
+          addGaitExercises(items);
+        } else {
+          // Replace only the unedited example sequence. Merge into custom lists.
+          const withoutIds = list => list.map(({ id, ...exercise }) => exercise);
+          if (JSON.stringify(withoutIds(items)) === JSON.stringify(withoutIds(starter.stretch))) items = [];
+          const names = new Set(items.map(item => item.name.trim().toLowerCase()));
+          items.push(...gaitMobility().filter(item => !names.has(item.name.toLowerCase())));
+        }
+        if (!current || JSON.stringify(current.body) !== JSON.stringify(items)) {
+          await save(id, items, current?.revision || 0);
+        }
+      }
+      await save(planId, true, 0);
+      return;
     } catch (error) {
-      if (error.status !== 409) throw error;
+      if (error.status !== 409 || attempt === 2) throw error;
     }
   }
-  await refresh();
 }

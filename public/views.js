@@ -50,10 +50,15 @@ function routineCard(state, kind) {
   </article>`;
 }
 
-export function todayView(state) {
-  return `<div class="eyebrow">${prettyDay(new Date())}</div>
+export function todayView(state, date = new Date()) {
+  const strengthDay = [1, 3, 5].includes(date.getDay());
+  const activeWorkout = state.sessions.some(s => s.kind === 'workout' && !s.finished);
+  const workout = routineCard(state, 'workout');
+  return `<div class="eyebrow">${prettyDay(date)}</div>
     <h1>Today</h1>
-    <div class="cards">${routineCard(state, 'stretch')}${routineCard(state, 'workout')}</div>
+    <p class="meta">Daily mobility · Strength on Mon, Wed &amp; Fri</p>
+    <div class="cards">${routineCard(state, 'stretch')}${strengthDay || activeWorkout ? workout : ''}</div>
+    ${strengthDay || activeWorkout ? '' : `<details class="panel"><summary>Optional workout</summary>${workout}</details>`}
     <section class="section"><h2>Today’s activity</h2>${history(state.sessions, localDay())}</section>`;
 }
 
